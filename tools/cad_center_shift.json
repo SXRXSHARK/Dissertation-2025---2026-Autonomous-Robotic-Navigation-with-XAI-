@@ -1,0 +1,14 @@
+{
+  "cad_in": "/home/saras/slam_ws/tools/a380_wing_meters.pcd",
+  "cad_out": "/home/saras/slam_ws/tools/a380_wing_meters_centered.pcd",
+  "centroid": [
+    7.019064551885575,
+    2.483644913361929,
+    14.715479153998459
+  ],
+  "shift_added_xyz": [
+    -7.019064551885575,
+    -2.483644913361929,
+    -14.715479153998459
+  ]
+}

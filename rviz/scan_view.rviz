@@ -1,0 +1,59 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+
+  - Class: rviz_common/Selection
+    Name: Selection
+
+  - Class: rviz_common/Tool Properties
+    Name: Tool Properties
+
+  - Class: rviz_common/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Enabled: true
+  Name: root
+
+  # CRITICAL FIX: use the pointcloud frame directly
+  Fixed Frame: base_link
+
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Plane: XY Plane
+      Cell Count: 50
+      Cell Size: 1
+      Alpha: 0.6
+
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Frame Timeout: 15
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Drone PointCloud
+      Topic: /drone/points
+      Queue Size: 10
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: Intensity
+      Use Fixed Frame: true
+
+Views:
+  Current:
+    Class: rviz_default_plugins/Orbit
+    Distance: 15.0
+    Pitch: 0.6
+    Yaw: 1.2
+    Focal Point:
+      X: 0.0
+      Y: 0.0
+      Z: 0.0
+

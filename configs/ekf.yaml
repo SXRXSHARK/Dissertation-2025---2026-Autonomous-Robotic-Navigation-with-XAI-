@@ -1,0 +1,43 @@
+# Paths
+wing_map_pcd = os.path.join(pkg_share, 'meshes', 'wing_map.pcd')
+ekf_yaml = os.path.join(pkg_share, 'config', 'ekf.yaml')
+
+# --- Scan-to-CAD Registration ---
+Node(
+    package='drone_description',
+    executable='cad_registration_node.py',
+    name='cad_registration_node',
+    output='screen',
+    parameters=[{
+        'use_sim_time': True,
+        'cad_pcd_path': wing_map_pcd,
+        'cloud_in': '/drone/points',
+        'odom_in': '/drone/odom',
+        'pose_out': '/drone/pose_abs'
+    }]
+),
+
+# --- Gate bad poses ---
+Node(
+    package='drone_description',
+    executable='pose_gate_node.py',
+    name='pose_gate_node',
+    output='screen',
+    parameters=[{
+        'use_sim_time': True,
+        'pose_in': '/drone/pose_abs',
+        'pose_out': '/drone/pose_abs_valid',
+        'max_jump_m': 0.6,
+        'max_yaw_jump_rad': 0.8
+    }]
+),
+
+# --- EKF fusion ---
+Node(
+    package='robot_localization',
+    executable='ekf_node',
+    name='ekf_filter_node',
+    output='screen',
+    parameters=[ekf_yaml]
+),
+
